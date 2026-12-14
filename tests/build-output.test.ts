@@ -75,7 +75,7 @@ describe('built site', () => {
   it('gives every artwork card an overlay with its size, and a status label unless it is available or has no status', () => {
     const artwork = pages.find((page) => page.route === '/artwork/');
     const overlays = artwork?.html.querySelectorAll('[data-artwork] .artwork-overlay') ?? [];
-    const labels: Record<string, string | undefined> = { '': undefined, available: undefined, unavailable: 'Unavailable', sold: 'Sold' };
+    const labels: Record<string, string | undefined> = { '': undefined, available: undefined, unavailable: 'Not available', sold: 'Sold' };
 
     expect(overlays).toHaveLength(artworkSlugs().length);
     for (const overlay of overlays) {

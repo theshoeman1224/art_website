@@ -121,7 +121,7 @@ unavailable
 sold
 ```
 
-`status` is the work's availability. It is shown on the artwork page, and wherever artworks are listed, hovering a photograph (or focusing it with the keyboard) shows the work's dimensions over it, followed by "Sold" or "Unavailable"; an available work shows its dimensions alone. On touch screens the same line sits under the photograph. Leave `status` out to show no availability for a work at all; it is then hidden whenever a status filter is pressed. `status` does not decide where the work is listed; `sections` does.
+`status` is the work's availability. It is shown on the artwork page, and wherever artworks are listed, hovering a photograph (or focusing it with the keyboard) shows the work's dimensions over it, followed by "Sold" or "Not available"; an available work shows its dimensions alone. On touch screens the same line sits under the photograph. Leave `status` out to show no availability for a work at all; it is then hidden whenever a status filter is pressed. `status` does not decide where the work is listed; `sections` does.
 
 Allowed `sections` values:
 

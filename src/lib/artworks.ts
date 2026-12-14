@@ -5,7 +5,7 @@ export type Artwork = CollectionEntry<'artworks'>;
 
 export const statusLabels: Record<NonNullable<Artwork['data']['status']>, string> = {
   available: 'Available',
-  unavailable: 'Unavailable',
+  unavailable: 'Not available',
   sold: 'Sold',
 };
 

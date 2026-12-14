@@ -7,6 +7,7 @@ dimensions:
   height: 16
   width: 12
   unit: in
+status: unavailable
 sections:
   - statement
 images:
