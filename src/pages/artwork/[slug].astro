@@ -31,7 +31,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
 <BaseLayout title={data.title} description={metaDescription}>
   <article class="artwork page-shell">
     <div class="work-details">
-      <a class="back-link" href="/artwork/">← All artwork</a>
+      <a class="back-link" href="/artwork/"><span class="arrow arrow-left" aria-hidden="true"></span>All artwork</a>
       <h1>{data.title}</h1>
       {data.description && <p class="description">{data.description}</p>}
 
@@ -74,7 +74,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
 
       {photos.length > 1 && (
         <div class="controls">
-          <button class="step" type="button" data-prev aria-label="Previous photograph">←</button>
+          <button class="step" type="button" data-prev aria-label="Previous photograph"><span class="arrow arrow-left"></span></button>
           <ol class="thumbs" aria-label="All photographs">
             {photos.map((photo, index) => (
               <li>
@@ -95,7 +95,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
               </li>
             ))}
           </ol>
-          <button class="step" type="button" data-next aria-label="Next photograph">→</button>
+          <button class="step" type="button" data-next aria-label="Next photograph"><span class="arrow arrow-right"></span></button>
           <p class="count" aria-live="polite">
             <span data-current>01</span><span class="of">/</span>{pad(photos.length)}
           </p>
@@ -180,6 +180,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
   .back-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.6em;
     width: max-content;
     min-height: 2.75rem;
     margin-bottom: clamp(2rem, 5vh, 4rem);
@@ -188,6 +189,15 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
     letter-spacing: 0.1em;
     text-decoration: none;
     text-transform: uppercase;
+  }
+
+  .back-link .arrow {
+    font-size: 1.3em;
+    transition: transform 180ms ease;
+  }
+
+  .back-link:hover .arrow {
+    transform: translateX(-0.15rem);
   }
 
   h1 {
@@ -310,6 +320,8 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
   }
 
   .step {
+    display: grid;
+    place-items: center;
     flex: 0 0 auto;
     min-width: 2.75rem;
     min-height: 2.75rem;
