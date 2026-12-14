@@ -174,18 +174,26 @@ describe('built site', () => {
     const fullResolutionRoutes = fullResolutionWorks().map((work) => `/artwork/${work.slug}/`);
     const heroes = pages
       .filter((page) => /^\/artwork\/[^/]+\/$/.test(page.route) && !fullResolutionRoutes.includes(page.route))
-      .map((page) => ({ route: page.route, image: page.html.querySelector('.artwork-hero img'), source: page.html.querySelector('.artwork-hero source') }));
+      .map((page) => ({
+        route: page.route,
+        image: page.html.querySelector('.slide img'),
+        source: page.html.querySelector('.slide source'),
+        // The stage loses the thumbnail row's height when a work has a single photograph.
+        stage: page.html.querySelector('.thumbs') ? 0.76 : 0.84,
+      }));
 
     expect(heroes.length).toBeGreaterThan(0);
-    for (const { route, image, source } of heroes) {
+    for (const { route, image, source, stage } of heroes) {
       const sizes = source?.getAttribute('sizes') ?? '';
       const ratio = Number(image?.getAttribute('width')) / Number(image?.getAttribute('height'));
       const desktop = { width: 1920, height: 1080 };
       const phone = { width: 390, height: 844 };
 
       expect(ratio, route).toBeGreaterThan(0);
-      expect(sizeOnScreen(sizes, desktop), route).toBeCloseTo(Math.min(desktop.width, 0.88 * desktop.height * ratio), -1);
-      expect(sizeOnScreen(sizes, phone), route).toBeCloseTo(Math.min(phone.width, 0.88 * phone.height * ratio), -1);
+      // Above the breakpoint the photograph sits in the right-hand column, about 61vw wide, fitted to the stage.
+      expect(sizeOnScreen(sizes, desktop), route).toBeCloseTo(Math.min(0.61 * desktop.width, stage * desktop.height * ratio), -1);
+      // On a phone it spans the screen at its natural height.
+      expect(sizeOnScreen(sizes, phone), route).toBeCloseTo(phone.width, -1);
     }
   });
 
