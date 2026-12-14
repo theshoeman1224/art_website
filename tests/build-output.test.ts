@@ -54,6 +54,13 @@ describe('built site', () => {
     expect(offered).toEqual(expect.arrayContaining([...new Set(tags)]));
   });
 
+  it('lists all artwork from newest year to oldest', () => {
+    const gallery = pages.find((page) => page.route === '/artwork/');
+    const years = gallery?.html.querySelectorAll('[data-artwork] h2 + p').map((p) => Number(p.text.trim())) ?? [];
+    expect(years).toHaveLength(artworkSlugs().length);
+    expect(years).toEqual([...years].sort((a, b) => b - a));
+  });
+
   it('renders each Selected work card on the homepage exactly like its card on /artwork', () => {
     // Only the heading level, the loading hint, and the /artwork filter tags may differ.
     const cards = (route: string) => new Map(

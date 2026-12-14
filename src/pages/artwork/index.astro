@@ -4,7 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getSortedArtworks, statusLabels, type Artwork } from '../../lib/artworks';
 import { sections } from '../../sections';
 
-const artworks = await getSortedArtworks();
+// Keep the existing portfolio order within each year.
+const artworks = (await getSortedArtworks()).sort((a, b) => b.data.year - a.data.year);
 
 // Filters in the same group widen the result; different groups narrow it.
 const filters = [
