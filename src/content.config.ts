@@ -43,6 +43,12 @@ const artworks = defineCollection({
         // Where to crop vertically when the photograph is scaled to fill a frame (the cards on /artwork and the homepage): 0 keeps the top,
         // 100 keeps the bottom. Without it the crop is centered.
         focusY: z.number().min(0).max(100).optional(),
+        // Zoom inline photos around a percentage origin. Keep the full view in the lightbox.
+        crop: z.object({
+          zoom: z.number().min(1),
+          x: z.number().min(0).max(100),
+          y: z.number().min(0).max(100),
+        }).optional(),
       })).min(1),
     }).superRefine((artwork, context) => {
       const heroCount = artwork.images.filter((item) => item.role === 'hero').length;
@@ -70,14 +76,14 @@ const artworks = defineCollection({
       const measurements = [...face, ...(depth ? [depth] : [])].join(' × ');
       const images = artwork.images.flatMap((item) => {
         if (item.role === 'hero') return [];
-        return [{ src: item.src, alt: item.alt, type: item.role }];
+        return [{ src: item.src, alt: item.alt, type: item.role, crop: item.crop }];
       });
 
       return {
         ...artwork,
         description: artwork.description || undefined,
         dimensions: `${measurements} ${unit}${each ? ' each' : ''}`,
-        hero: { src: heroImage.src, alt: heroImage.alt, focusY: heroImage.focusY },
+        hero: { src: heroImage.src, alt: heroImage.alt, focusY: heroImage.focusY, crop: heroImage.crop },
         images,
       };
     });

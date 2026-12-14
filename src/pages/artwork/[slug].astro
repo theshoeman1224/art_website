@@ -38,6 +38,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
     <div class="artwork-hero page-shell">
       <ArtworkImage
         src={data.hero.src}
+        crop={data.hero.crop}
         alt={data.hero.alt}
         fullResolution={data.fullResolution}
         caption={data.title}
@@ -73,6 +74,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
         <figure class="beside-details">
           <ArtworkImage
             src={besideDetails.src}
+            crop={besideDetails.crop}
             alt={besideDetails.alt}
             fullResolution={data.fullResolution}
             caption={data.title}
@@ -91,6 +93,7 @@ const metaDescription = data.description ?? `${data.title}, ${data.year}. ${data
           <figure class:list={[`image-${image.type}`, { first: index === 0 }]}>
             <ArtworkImage
               src={image.src}
+              crop={image.crop}
               alt={image.alt}
               fullResolution={data.fullResolution}
               caption={data.title}

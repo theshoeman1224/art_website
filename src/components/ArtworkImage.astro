@@ -6,6 +6,7 @@ import type { HTMLAttributes } from 'astro/types';
 interface Props {
   src: ImageMetadata;
   alt: string;
+  crop?: { zoom: number; x: number; y: number };
   caption?: string;
   sizes?: string;
   /**
@@ -27,6 +28,7 @@ interface Props {
 const {
   src,
   alt,
+  crop,
   caption,
   sizes: slotSizes = '100vw',
   heightCap,
@@ -60,6 +62,7 @@ const responsiveWidths = [...new Set([480, 960, Math.min(src.width, 1600)])].sor
 // WebP reaches it, which is too rare to justify generating a JPEG set as well.
 const image: HTMLAttributes<'img'> = {
   src: src.src,
+  style: crop ? `scale: ${crop.zoom}; transform-origin: ${crop.x}% ${crop.y}%` : undefined,
   alt,
   width: src.width,
   height: src.height,
@@ -99,7 +102,7 @@ if (fullResolution) {
       data-lightbox-caption={caption ?? ''}
       data-lightbox-group={gallery}
     >
-      <picture>
+      <picture style={crop && heightCap ? `display: block; overflow: hidden; margin-inline: auto; max-width: ${heightCap.vh * src.width / src.height}svh` : undefined}>
         {sources.map((source) => <source srcset={source.srcset} type={source.type} sizes={sizes} />)}
         <img {...image} />
       </picture>
