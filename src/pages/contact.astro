@@ -171,7 +171,7 @@ const steps = [
         </noscript>
         <button class="submit" type="submit" data-submit>
           {inquiryTypes.map((type) => <span data-for={type.id}>{type.submit}</span>)}
-          <span aria-hidden="true">→</span>
+          <span class="arrow arrow-right" aria-hidden="true"></span>
         </button>
       </div>
     </form>
@@ -186,12 +186,12 @@ const steps = [
       <a href={`mailto:${siteConfig.email}`}>
         <span>Email</span>
         <strong>{siteConfig.email}</strong>
-        <span aria-hidden="true">↗</span>
+        <span class="arrow arrow-up-right" aria-hidden="true"></span>
       </a>
       <a href={siteConfig.instagram} rel="me">
         <span>Instagram</span>
         <strong>{siteConfig.instagramHandle}</strong>
-        <span aria-hidden="true">↗</span>
+        <span class="arrow arrow-up-right" aria-hidden="true"></span>
       </a>
       <p class="legal-name">{siteConfig.legalName}</p>
     </div>
@@ -651,6 +651,10 @@ const steps = [
     cursor: pointer;
   }
 
+  .submit .arrow {
+    font-size: 1.3em;
+  }
+
   .submit:hover {
     background: var(--clay);
     border-color: var(--clay);
@@ -714,9 +718,11 @@ const steps = [
     overflow-wrap: anywhere;
   }
 
-  .contact-options > a > span:last-child {
+  .contact-options > a > .arrow {
     grid-column: 2;
     grid-row: 1 / span 2;
+    color: var(--paper-muted);
+    font-size: 1.25rem;
   }
 
   .legal-name {
