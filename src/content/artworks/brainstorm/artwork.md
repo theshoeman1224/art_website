@@ -1,7 +1,7 @@
 ---
 schemaVersion: 1
-title: Torrey’s Skull
-slug: torreys-skull
+title: Brainstorm
+slug: brainstorm
 year: 2026
 dimensions:
   height: 16
